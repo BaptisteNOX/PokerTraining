@@ -126,7 +126,10 @@ input[type=range] { padding: 0; min-height: 30px; box-shadow: none; background: 
   background: linear-gradient(#33200f 0%, #2a1a10 100%); border: 2px solid var(--brass-lo);
   box-shadow: inset 0 0 0 4px #2a1a10, inset 0 0 0 5px var(--brass-lo), 0 10px 26px #000a;
 }
-.field { display: flex; flex-direction: column; gap: 4px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field select, .field input { width: 100%; max-width: 100%; min-width: 0; text-overflow: ellipsis; }
+.panel-box, .card-form, .stat, .home-card { min-width: 0; }
+html, body { overflow-x: clip; }
 .field > span { font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--brass-hi); }
 .check { display: flex; align-items: center; gap: 8px; }
 .check input { min-height: 0; width: 20px; height: 20px; }
@@ -158,7 +161,7 @@ input[type=range] { padding: 0; min-height: 30px; box-shadow: none; background: 
 /* ---------- lobby / panneaux ---------- */
 .conn { font-size: .85rem; margin-bottom: 12px; font-family: var(--serif); font-style: italic; }
 .conn.open { color: var(--green); } .conn.connecting { color: var(--accent); } .conn.closed { color: var(--red); }
-.lobby-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.lobby-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 .panel-box { background: linear-gradient(#33200f, #281910); border: 2px solid var(--brass-lo); border-radius: var(--radius); padding: 16px 18px; box-shadow: inset 0 0 0 4px #281910, inset 0 0 0 5px #7d5c1f66, 0 8px 20px #0008; }
 .panel-box .card-form { border: 0; padding: 0; background: none; box-shadow: none; max-width: none; }
 .tlist { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; max-height: 380px; overflow: auto; }
@@ -339,7 +342,7 @@ input[type=range] { padding: 0; min-height: 30px; box-shadow: none; background: 
    Responsive
    ========================================================================== */
 @media (max-width: 980px) {
-  .table-layout { grid-template-columns: 1fr; }
+  .table-layout { grid-template-columns: minmax(0, 1fr); }
   .side { position: static; max-height: none; }
   .panel { max-height: 360px; }
 }
@@ -357,7 +360,7 @@ input[type=range] { padding: 0; min-height: 30px; box-shadow: none; background: 
   .btn.small { min-height: 36px; }
   .icon-btn { min-height: 38px; min-width: 38px; }
   .card-form { padding: 16px; max-width: none; }
-  .lobby-grid { grid-template-columns: 1fr; }
+  .lobby-grid { grid-template-columns: minmax(0, 1fr); }
   .home-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .home-card { padding: 14px; } .hc-i { font-size: 1.8rem; } .home-card h3 { font-size: 1rem; }
   .stat-grid { grid-template-columns: 1fr 1fr; }

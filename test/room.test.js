@@ -145,11 +145,11 @@ test('conservation des jetons : départs aléatoires pendant les mains (y compri
 
 test('un joueur à tapis qui quitte la table est encaissé à la fin de la main, avec ses gains', async () => {
   const cashed = {};
-  const room = new Room({ sb: 10, bb: 20, maxSeats: 2, speed: 0.0003, handDelay: 5, onLeave: (id, s) => { cashed[id] = s; } });
+  const room = new Room({ sb: 10, bb: 20, maxSeats: 2, speed: 1, handDelay: 600000, onLeave: (id, s) => { cashed[id] = s; } });
   room.join({ id: 'a', name: 'A', stack: 500 });
   room.join({ id: 'b', name: 'B', stack: 500 });
   room.start();
-  await new Promise((r) => setTimeout(r, 1200)); // la main démarre
+  await new Promise((r) => setTimeout(r, 1500)); // la main démarre
   const g = room.game;
   assert.ok(g.isBettingPhase());
   const first = g.seats[g.toAct].id;
@@ -158,7 +158,7 @@ test('un joueur à tapis qui quitte la table est encaissé à la fin de la main,
   room.handleAction(second, { type: 'call' });
   room.leave(first); // part en plein tapis
   assert.equal(cashed[first], undefined, 'pas encaissé tant que la main n’est pas finie');
-  await new Promise((resolve) => { const iv = setInterval(() => { if (g.phase === 'handover') { clearInterval(iv); resolve(); } }, 5); });
+  await new Promise((resolve, reject) => { const t0 = Date.now(); const iv = setInterval(() => { if (g.phase === 'handover') { clearInterval(iv); resolve(); } else if (Date.now() - t0 > 30000) { clearInterval(iv); reject(new Error('la main ne se termine pas')); } }, 5); });
   await new Promise((r) => setTimeout(r, 20));
   const total = (cashed.a ?? 0) + (cashed.b ?? 0) + g.seats.filter(Boolean).filter((p) => !p.cashed).reduce((s, p) => s + p.stack, 0);
   assert.equal(total, 1000);

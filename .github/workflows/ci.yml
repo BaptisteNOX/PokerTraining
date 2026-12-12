@@ -29,4 +29,11 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
-      - run: npm test
+      - name: Tests
+        run: |
+          set +e
+          npm test 2>&1 | tee test.log
+          code=${PIPESTATUS[0]}
+          # fait remonter les tests en échec comme annotations (visibles sans ouvrir les journaux)
+          grep -E '✖|timed out|rror:' test.log | head -25 | while IFS= read -r l; do echo "::error title=Test en échec::$l"; done
+          exit $code

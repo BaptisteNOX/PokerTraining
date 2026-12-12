@@ -11,7 +11,7 @@
     "admin": "node scripts/admin-cli.js",
     "backup": "node scripts/backup.js",
     "simulate": "node scripts/simulate.js",
-    "test": "node --test test/"
+    "test": "node --test \"test/*.test.js\""
   },
   "dependencies": {
     "ws": "^8.18.0"

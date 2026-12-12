@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#24150d" />
+  <meta name="color-scheme" content="dark" />
+  <title>Poker Training — Texas Hold’em à argent fictif</title>
+  <meta name="description" content="Entraîne-toi au poker Texas Hold’em No-Limit avec de l’argent fictif : contre des robots ou entre amis." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E♠%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#/"><i class="suit spade"></i> Poker<span>Training</span></a>
+    <nav id="nav-main" aria-label="Navigation principale" hidden>
+      <a href="#/solo"><span class="ni">🃏</span><span>Solo</span></a>
+      <a href="#/lobby"><span class="ni">👥</span><span>Multi</span></a>
+      <a href="#/learn/regles"><span class="ni">📖</span><span>Apprendre</span></a>
+      <a href="#/stats"><span class="ni">💰</span><span>Compte</span></a>
+      <a href="#/admin" id="nav-admin" hidden><span class="ni">★</span><span>Admin</span></a>
+    </nav>
+    <div class="bank" id="bank-box" hidden>
+      <span class="user-chip" title="Connecté">👤 <b id="user-name"></b></span>
+      <span class="bank-amt" id="bank-amt" title="Solde (argent fictif)">💰 <b id="bankroll">0</b></span>
+      <button id="btn-sound" class="icon-btn" aria-label="Activer/couper les sons">🔇</button>
+      <button id="btn-logout" class="icon-btn" aria-label="Se déconnecter" title="Se déconnecter">🚪</button>
+    </div>
+  </header>
+
+  <div class="disclaimer">Argent fictif — aucun gain réel, aucun paiement. Jeu d’entraînement.</div>
+
+  <main>
+    <section id="view-auth" class="view hidden"></section>
+    <section id="view-home" class="view hidden"></section>
+    <section id="view-solo" class="view hidden"></section>
+    <section id="view-lobby" class="view hidden"></section>
+    <section id="view-table" class="view table-view hidden"></section>
+    <section id="view-learn" class="view hidden"></section>
+    <section id="view-stats" class="view hidden"></section>
+    <section id="view-admin" class="view hidden"></section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div id="modal-body" class="modal-card"></div></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

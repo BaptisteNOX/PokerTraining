@@ -1,0 +1,34 @@
+[Unit]
+Description=Poker Training (Texas Hold'em, argent fictif)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sitepoker
+Group=sitepoker
+WorkingDirectory=/opt/sitepoker
+EnvironmentFile=/etc/sitepoker.env
+ExecStart=/usr/bin/node server/server.js
+# Arrêt propre : les jetons posés sur les tables sont rendus aux joueurs
+KillSignal=SIGTERM
+TimeoutStopSec=20
+Restart=always
+RestartSec=3
+
+# Durcissement
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/sitepoker
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+UMask=0077
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

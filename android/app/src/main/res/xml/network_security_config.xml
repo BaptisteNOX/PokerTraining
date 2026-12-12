@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Le serveur tourne souvent sur le réseau local (Raspberry Pi) en HTTP simple : on autorise donc le HTTP.
+  Pour un usage sur Internet, mets le site derrière HTTPS (voir deploy/README-RASPBERRY.md) et saisis une adresse https:// :
+  le cookie de session et le mot de passe sont alors chiffrés. Pour interdire le HTTP, passe cleartextTrafficPermitted à "false".
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

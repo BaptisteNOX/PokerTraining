@@ -1,0 +1,8 @@
+# HTTPS automatique avec Caddy (https://caddyserver.com) — sudo apt install caddy
+# Remplace poker.example.com par ton nom de domaine (qui pointe vers ta box / ton Raspberry).
+# Dans /etc/sitepoker.env : HOST=127.0.0.1, TRUST_PROXY=1, COOKIE_SECURE=1, ALLOWED_ORIGINS=https://poker.example.com
+
+poker.example.com {
+	encode gzip
+	reverse_proxy 127.0.0.1:3000
+}

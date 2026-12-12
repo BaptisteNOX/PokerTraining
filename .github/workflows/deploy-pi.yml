@@ -1,0 +1,53 @@
+name: Déployer sur le Raspberry
+
+# Déploiement continu SANS ouvrir ton Raspberry sur Internet : le job tourne sur un « runner » GitHub installé
+# sur le Raspberry lui-même (il appelle GitHub, GitHub n'appelle jamais ta maison).
+#
+# Activation :
+#   1. Sur le Raspberry : Settings > Actions > Runners > New self-hosted runner (Linux ARM64/ARM), suis les commandes,
+#      avec le label « poker-pi », puis installe-le en service (./svc.sh install && ./svc.sh start).
+#   2. Autorise l'utilisateur du runner à lancer le script sans mot de passe :
+#        echo "$USER ALL=(root) NOPASSWD: /bin/bash $HOME/actions-runner/_work/PokerTraining/PokerTraining/deploy/install-pi.sh" | sudo tee /etc/sudoers.d/poker-deploy
+#   3. Settings > Secrets and variables > Actions > Variables : crée DEPLOY_PI = true.
+# Tant que la variable DEPLOY_PI n'est pas « true », ce workflow ne fait rien.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['android/**', 'docs/**', '*.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-pi
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    if: ${{ vars.DEPLOY_PI == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm test
+
+  deploy:
+    needs: tests
+    if: ${{ vars.DEPLOY_PI == 'true' }}
+    runs-on: [self-hosted, linux, poker-pi]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer / mettre à jour (base et configuration conservées)
+        run: sudo /bin/bash deploy/install-pi.sh
+      - name: Vérifier que le site répond
+        run: |
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if curl -fsS http://127.0.0.1:3000/api/health | grep -q '"ok":true'; then echo "OK"; exit 0; fi
+            sleep 2
+          done
+          echo "Le serveur ne répond pas"; journalctl -u sitepoker -n 40 --no-pager || true; exit 1

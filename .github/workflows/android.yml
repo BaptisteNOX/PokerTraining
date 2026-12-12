@@ -1,0 +1,79 @@
+name: Android APK
+
+# Compile l'application Android à chaque modification du dossier android/ (et sur demande).
+# Un tag « v1.2.3 » publie en plus l'APK dans une Release GitHub.
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+    tags: ['v*']
+  pull_request:
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: "Adresse du serveur préremplie dans l'application (facultatif, ex. https://poker.example.com)"
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Compiler l'APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Compiler (debug)
+        working-directory: android
+        env:
+          # Réglages facultatifs, à définir dans Settings > Secrets and variables > Actions (voir README)
+          SERVER_URL: ${{ inputs.server_url || vars.POKER_SERVER_URL }}
+          FEEDBACK_ENDPOINT: ${{ secrets.FEEDBACK_ENDPOINT }}
+          FEEDBACK_ACCESS_KEY: ${{ secrets.FEEDBACK_ACCESS_KEY }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace \
+            -PpokerServerUrl="$SERVER_URL" \
+            -PfeedbackEndpoint="$FEEDBACK_ENDPOINT" \
+            -PfeedbackAccessKey="$FEEDBACK_ACCESS_KEY"
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/PokerTraining-debug.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PokerTraining-debug-apk
+          path: android/dist/PokerTraining-debug.apk
+          if-no-files-found: error
+
+  release:
+    name: Publier la Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: PokerTraining-debug-apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: PokerTraining-debug.apk
+          generate_release_notes: true

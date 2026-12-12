@@ -1,0 +1,22 @@
+{
+  "name": "site-poker",
+  "version": "1.0.0",
+  "description": "Poker Texas Hold'em No-Limit à argent fictif : solo contre robots et multijoueur.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/server.js",
+    "start:lan": "node server/server.js --lan",
+    "init-db": "node scripts/admin-cli.js init",
+    "admin": "node scripts/admin-cli.js",
+    "backup": "node scripts/backup.js",
+    "simulate": "node scripts/simulate.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

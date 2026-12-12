@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#170E0A</color>
+    <color name="bar">#24150D</color>
+    <color name="panel">#2B1A12</color>
+    <color name="panel_dark">#120A06</color>
+    <color name="brass">#D9B55A</color>
+    <color name="brass_hi">#ECD58F</color>
+    <color name="brass_lo">#7D5C1F</color>
+    <color name="text">#F2E8D0</color>
+    <color name="muted">#B5A283</color>
+    <color name="danger">#E0705F</color>
+    <color name="ok">#5FBF7A</color>
+</resources>

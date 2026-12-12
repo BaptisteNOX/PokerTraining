@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Poker Training</string>
+
+    <string name="loading">Connexion au serveur…</string>
+
+    <string name="setup_title">Adresse du serveur</string>
+    <string name="setup_message">Entre l\'adresse du site de poker (ex. 192.168.1.50:3000 ou poker.example.com). Les comptes sont les mêmes que sur le site.</string>
+    <string name="setup_hint">192.168.1.50:3000</string>
+    <string name="setup_save">Enregistrer et jouer</string>
+    <string name="setup_invalid">Adresse invalide. Exemple : 192.168.1.50:3000</string>
+
+    <string name="offline_title">Les serveurs ne sont pas lancés</string>
+    <string name="offline_message">Le serveur de poker est éteint ou injoignable pour le moment.\n\nTu souhaites jouer ? Laisse un commentaire : le propriétaire sera prévenu par e-mail.</string>
+    <string name="offline_name_hint">Ton pseudo ou contact (facultatif)</string>
+    <string name="offline_comment_hint">Ton commentaire</string>
+    <string name="offline_send">Envoyer le commentaire</string>
+    <string name="offline_retry">Réessayer maintenant</string>
+    <string name="offline_change_server">Changer l\'adresse du serveur</string>
+    <string name="offline_auto_retry">Nouvel essai automatique toutes les 15 secondes.</string>
+    <string name="offline_hint_mail">Une fenêtre d\'e-mail va s\'ouvrir : appuie sur « Envoyer » pour que le message arrive.</string>
+    <string name="offline_hint_direct">Ton message est envoyé automatiquement.</string>
+    <string name="offline_sending">Envoi en cours…</string>
+    <string name="offline_sent">Merci ! Ton message a bien été envoyé.</string>
+    <string name="offline_sent_mail">Merci ! N\'oublie pas d\'appuyer sur « Envoyer » dans ton application e-mail.</string>
+    <string name="offline_no_mail_app">Aucune application e-mail trouvée : le message a été copié, colle-le dans un e-mail à %1$s.</string>
+    <string name="offline_empty_comment">Écris d\'abord un petit commentaire.</string>
+    <string name="offline_server_back">Le serveur est de retour !</string>
+
+    <string name="mail_subject">Poker Training : quelqu\'un souhaite jouer</string>
+    <string name="mail_body_intro">Quelqu\'un souhaite jouer, mais les serveurs ne sont pas lancés.</string>
+</resources>

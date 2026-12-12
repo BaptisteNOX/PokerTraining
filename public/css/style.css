@@ -31,6 +31,7 @@
   --safe-r: env(safe-area-inset-right, 0px);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .9  0 0 0 0 .7  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+html.in-app { --safe-t: 0px; --safe-b: 0px; --safe-l: 0px; --safe-r: 0px; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body {
@@ -433,6 +434,16 @@ input[type=range] { padding: 0; min-height: 30px; box-shadow: none; background: 
   .subtabs { overflow-x: auto; flex-wrap: nowrap; white-space: nowrap; }
   .hand-row { gap: 8px; } .hr-t { min-width: 0; flex-basis: 100%; }
   .adm-table .acts .btn { min-height: 34px; }
+  /* tableaux admin : une carte par ligne */
+  .tscroll { overflow: visible; }
+  .adm-table, .adm-table tbody, .adm-table tr, .adm-table td { display: block; width: 100%; }
+  .adm-table thead { display: none; }
+  .adm-table tr { background: #1b0f09; border: 1px solid var(--line); border-left: 4px solid var(--brass); border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; }
+  .adm-table td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0; border: 0; text-align: right; }
+  .adm-table td::before { content: attr(data-label); color: var(--muted); font-size: .78rem; text-align: left; flex: 0 0 auto; }
+  .adm-table td:first-child { font-size: 1.05rem; }
+  .adm-table td.acts { flex-wrap: wrap; justify-content: flex-start; padding-top: 8px; }
+  .adm-table td.acts::before { display: none; }
   .modal { align-items: flex-end; padding: 0; }
   .modal-card { width: 100%; border-radius: 14px 14px 0 0; padding-bottom: calc(22px + var(--safe-b)); }
   #toast { bottom: calc(96px + var(--safe-b)); }

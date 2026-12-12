@@ -6,6 +6,9 @@ import { TableView } from './table.js';
 import { renderLearn } from './learn.js';
 import { renderAdmin } from './admin.js';
 
+// Dans l'application Android, la fenêtre gère déjà les zones système : on neutralise les marges de sécurité CSS.
+if (/PokerTrainingApp/.test(navigator.userAgent)) document.documentElement.classList.add('in-app');
+
 const views = ['auth', 'home', 'solo', 'lobby', 'table', 'learn', 'stats', 'admin'];
 let user = null; // profil renvoyé par le serveur (solde, stats…)
 let session = null;

@@ -20,6 +20,13 @@ function ask(title, { label = 'Montant', value = '', type = 'number', note = fal
   });
 }
 
+// Ajoute data-label aux cellules : sur téléphone chaque ligne devient une carte « libellé : valeur ».
+function labelRows(tbody, headers) {
+  for (const tr of tbody.children) [...tr.children].forEach((td, i) => { td.dataset.label = headers[i] || ''; });
+}
+const USER_HEADERS = ['Pseudo', 'Solde', 'À table', 'Mains', 'Net', 'Dernière connexion', 'Actions'];
+const LEDGER_HEADERS = ['Date', 'Joueur', 'Type', 'Variation', 'Solde après', 'Note'];
+
 export function renderAdmin(root, { api, me }) {
   clearInterval(timer);
   let tab = (location.hash.match(/#\/admin\/(\w+)/) || [])[1] || 'users';
@@ -85,6 +92,7 @@ export function renderAdmin(root, { api, me }) {
             }),
             btn('Journal', () => { renderLedger(u.id, u.username); })));
       }));
+      labelRows(tbody, USER_HEADERS);
     };
     filter.addEventListener('input', draw);
     draw();
@@ -136,11 +144,12 @@ export function renderAdmin(root, { api, me }) {
     body.replaceChildren(
       el('p', { class: 'muted', text: userId ? `Dernières opérations de ${username}` : 'Dernières opérations (tous joueurs)' }),
       el('div', { class: 'tscroll' }, el('table', { class: 'adm-table' },
-        el('thead', {}, el('tr', {}, ...['Date', 'Joueur', 'Type', 'Variation', 'Solde après', 'Note'].map((h) => el('th', { text: h })))),
-        el('tbody', {}, ...r.data.entries.map((e) => el('tr', {},
+        el('thead', {}, el('tr', {}, ...LEDGER_HEADERS.map((h) => el('th', { text: h })))),
+        el('tbody', { id: 'ledger-body' }, ...r.data.entries.map((e) => el('tr', {},
           el('td', { text: when(e.ts) }), el('td', { text: e.username || '—' }), el('td', { text: e.type }),
           el('td', { class: `num ${e.delta >= 0 ? 'pos' : 'neg'}`, text: `${e.delta >= 0 ? '+' : '−'}${fmt(Math.abs(e.delta))}` }),
           el('td', { class: 'num', text: e.balance_after == null ? '—' : fmt(e.balance_after) }), el('td', { text: e.note || '' })))))));
+    labelRows(document.getElementById('ledger-body'), LEDGER_HEADERS);
   }
 
   // ---------- annonce ----------
